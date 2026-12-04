@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ice Cream AI</title>
+<style>
+:root{--bg:#100d1d;--panel:#211a32;--line:#413354;--purple:#8d5be0;--text:#f7f2ff;--muted:#c7bdd8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px Arial,sans-serif}
+header{padding:18px 16px;background:linear-gradient(130deg,#5833a5,#a44dc6);display:flex;align-items:center;gap:12px}
+.logo{font-size:30px}h1{font-size:22px;margin:0}header p{margin:5px 0 0;color:#eee1ff;font-size:13px}
+main{max-width:760px;margin:auto;padding:14px}.notice{background:#30243e;border:1px solid #654a7c;border-radius:14px;padding:12px;color:#eadcff;font-size:13px;line-height:1.5}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:13px}
+h2{font-size:17px;margin:0 0 10px}.subjects{display:flex;gap:8px;flex-wrap:wrap}
+button{border:0;border-radius:12px;padding:11px 13px;background:var(--purple);color:white;font-weight:bold}
+.subject{background:#392c50}.subject.active{background:#7547c7;outline:2px solid #c7a7ff}
+#chat{height:300px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:4px}
+.msg{max-width:88%;padding:11px 13px;border-radius:14px;line-height:1.45;white-space:pre-wrap}
+.bot{background:#352a49;align-self:flex-start}.user{background:#6945a5;align-self:flex-end}
+small{color:var(--muted)}.composer{display:flex;gap:8px;margin-top:12px}.composer input{min-width:0;flex:1}
+input{background:#171222;color:white;border:1px solid #514266;border-radius:12px;padding:12px;font-size:15px}
+#send{min-width:70px}.attach{display:inline-block;background:#392c50;padding:10px 12px;border-radius:12px;cursor:pointer}
+#preview{font-size:12px;color:var(--muted);margin-top:8px}#preview img{max-width:120px;max-height:100px;border-radius:10px;display:block;margin-top:6px}
+footer{text-align:center;color:#998da9;font-size:12px;padding:18px}
+</style>
+</head>
+<body>
+<header><div class="logo">🍦</div><div><h1>Ice Cream AI</h1><p>Teman belajar semua mata pelajaran</p></div></header>
+<main>
+<div class="notice"><b>Mode rancangan aplikasi</b><br>Chat dan pilihan foto sudah bisa dicoba. AI belum tersambung, jadi aplikasi ini belum dapat menghasilkan jawaban AI sungguhan. Koneksi AI perlu dibuat melalui server yang aman.</div>
+<section class="panel">
+<h2>Pilih mata pelajaran</h2>
+<div class="subjects" id="subjects">
+<button class="subject active" data-s="Umum">Umum</button>
+<button class="subject" data-s="Matematika">Matematika</button>
+<button class="subject" data-s="Fisika">Fisika</button>
+<button class="subject" data-s="Bahasa Indonesia">B. Indonesia</button>
+<button class="subject" data-s="Sejarah">Sejarah</button>
+<button class="subject" data-s="PAI">PAI</button>
+<button class="subject" data-s="Geografi">Geografi</button>
+</div></section>
+<section class="panel">
+<div id="chat" aria-live="polite">
+<div class="msg bot">Halo! Aku Ice Cream AI 🍦<br>Aku dirancang untuk membantu belajar. Pilih pelajaran, lalu ketik pertanyaan atau lampirkan foto soal.</div>
+</div>
+<div id="preview"></div>
+<div class="composer">
+<label class="attach" for="photo">📷 Foto</label><input id="photo" type="file" accept="image/*" hidden>
+<input id="question" placeholder="Tulis pertanyaan..." autocomplete="off">
+<button id="send">Kirim</button>
+</div>
+<small>Catatan: pesan hanya ditampilkan di rancangan ini, belum dikirim ke layanan AI.</small>
+</section>
+</main><footer>Ice Cream AI • Rancangan aplikasi belajar</footer>
+<script>
+let subject='Umum',photoFile=null;
+const chat=document.getElementById('chat'),input=document.getElementById('question'),preview=document.getElementById('preview');
+document.querySelectorAll('.subject').forEach(b=>b.addEventListener('click',()=>{subject=b.dataset.s;document.querySelectorAll('.subject').forEach(x=>x.classList.toggle('active',x===b));}));
+document.getElementById('photo').addEventListener('change',e=>{photoFile=e.target.files[0]||null;preview.innerHTML='';if(photoFile){let t=document.createElement('span');t.textContent='Foto dipilih: '+photoFile.name;preview.appendChild(t);let img=document.createElement('img');img.src=URL.createObjectURL(photoFile);preview.appendChild(img);}});
+function add(text,cls){let d=document.createElement('div');d.className='msg '+cls;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;}
+function send(){let q=input.value.trim();if(!q&&!photoFile)return;let label=q||'Mengirim foto soal';add('['+subject+'] '+label+(photoFile?' • '+photoFile.name:''),'user');input.value='';photoFile=null;document.getElementById('photo').value='';preview.textContent='';add('Pesan sudah tampil di rancangan Ice Cream AI. AI belum terhubung, jadi aku belum bisa membaca foto atau membuat jawaban. Untuk mengaktifkannya, perlu server penghubung AI yang aman.','bot');}
+document.getElementById('send').addEventListener('click',send);input.addEventListener('keydown',e=>{if(e.key==='Enter')send();});
+</script></body></html>
