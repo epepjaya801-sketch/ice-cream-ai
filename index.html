@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ice Cream AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f4efff;color:#30234b}
+header{background:#7045c6;color:white;padding:22px;text-align:center}
+header h1{margin:0;font-size:27px}
+main{max-width:650px;margin:25px auto;padding:15px}
+.card{background:white;padding:20px;border-radius:18px;box-shadow:0 5px 20px #0001}
+select,input{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;margin:8px 0;font-size:16px}
+button{background:#7045c6;color:white;border:0;border-radius:12px;padding:14px;width:100%;font-size:16px;font-weight:bold}
+#chat{min-height:220px;max-height:350px;overflow:auto;margin:15px 0}
+.msg{padding:12px;margin:9px 0;border-radius:12px;background:#eee8ff}
+.user{background:#e4f3ff;text-align:right}
+small{color:#766b86}
+</style>
+</head>
+<body>
+<header>
+<h1>🍦 Ice Cream AI</h1>
+<p>Teman belajar pintar kamu</p>
+</header>
+<main>
+<div class="card">
+<h2>Halo, selamat belajar!</h2>
+<p>Pilih mata pelajaran dan tulis pertanyaanmu.</p>
+<select id="subject">
+<option>Matematika</option>
+<option>Fisika</option>
+<option>Bahasa Indonesia</option>
+<option>Bahasa Inggris</option>
+<option>Sejarah</option>
+<option>PAI</option>
+<option>Geografi</option>
+</select>
+<div id="chat">
+<div class="msg">🍦 Halo! Aku Ice Cream AI. Ada yang ingin kamu pelajari?</div>
+</div>
+<input id="question" placeholder="Tulis pertanyaan di sini...">
+<button onclick="send()">Kirim pertanyaan</button>
+<p><small>Versi demo: jawaban otomatis belum menggunakan AI sungguhan.</small></p>
+</div>
+</main>
+<script>
+function send(){
+let q=document.getElementById('question');
+let chat=document.getElementById('chat');
+let subject=document.getElementById('subject').value;
+if(!q.value.trim())return;
+chat.innerHTML+='<div class="msg user"></div>';
+chat.lastElementChild.textContent=q.value;
+chat.innerHTML+='<div class="msg"></div>';
+chat.lastElementChild.textContent='🍦 Pertanyaan '+subject+' kamu: "'+q.value+'". Ini masih versi demo. AI sungguhan belum tersambung.';
+q.value='';
+chat.scrollTop=chat.scrollHeight;
+}
+</script>
+</body>
+</html>
